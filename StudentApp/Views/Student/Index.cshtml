@@ -1,0 +1,43 @@
+﻿@model List<StudentApp.Models.Student>
+
+@{
+    ViewData["Title"] = "Student List";
+}
+
+<div class="page-container">
+    <h2>🎓 Student List</h2>
+
+    <p>
+        <a asp-action="Create" class="btn-primary"
+           style="text-decoration:none; padding:10px 20px;
+                  border-radius:5px; display:inline-block;">
+            + Add New Student
+        </a>
+    </p>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Course</th>
+            <th>Actions</th>
+        </tr>
+        @foreach (var s in Model)
+        {
+            <tr>
+                <td>@s.Id</td>
+                <td>@s.Name</td>
+                <td>@s.Course</td>
+                <td>
+                    <a asp-action="Edit"
+                       asp-route-id="@s.Id"
+                       class="link-edit">✏️ Edit</a>
+                    &nbsp;|&nbsp;
+                    <a asp-action="Delete"
+                       asp-route-id="@s.Id"
+                       class="link-delete">🗑️ Delete</a>
+                </td>
+            </tr>
+        }
+    </table>
+</div>

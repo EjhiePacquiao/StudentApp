@@ -1,0 +1,36 @@
+﻿@model StudentApp.Models.Student
+
+@{
+    ViewData["Title"] = "Edit Student";
+}
+
+<div class="form-card">
+    <h2>✏️ Edit Student</h2>
+    <hr />
+
+    <form asp-action="Edit" method="post">
+        <input type="hidden" asp-for="Id" />
+
+        <div style="margin-bottom:15px;">
+            <label asp-for="Name"
+                   style="font-weight:bold;">Name</label>
+            <input asp-for="Name" class="form-control"
+                   placeholder="Enter student name" />
+        </div>
+
+        <div style="margin-bottom:20px;">
+            <label asp-for="Course"
+                   style="font-weight:bold;">Course</label>
+            <input asp-for="Course" class="form-control"
+                   placeholder="Enter course" />
+        </div>
+
+        <button type="submit" class="btn-primary">
+            💾 Update Student
+        </button>
+        &nbsp;
+        <a asp-action="Index" class="btn-secondary">
+            ← Back to List
+        </a>
+    </form>
+</div>
